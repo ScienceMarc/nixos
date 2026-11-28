@@ -20,10 +20,6 @@
           pkgs = import nixpkgs {
             system = "x86_64-linux";
             config.allowUnfree = true;
-            # required by logseq and obsidian
-            config.permittedInsecurePackages = [
-              "electron-27.3.11"
-            ];
           };
           extraSpecialArgs = {
             pkgs-unstable = import nixpkgs-unstable {
