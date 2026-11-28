@@ -26,5 +26,19 @@
     services.power-profiles-daemon.enable = true;
 
     services.fwupd.enable = true;
-    networking.firewall.allowedTCPPorts = [ 3000 ];
+    networking.firewall.allowedTCPPorts = [ 3000 8010 ];
+
+    hardware.sane = {
+    enable = true;
+    extraBackends = [ pkgs.sane-airscan pkgs.sane-backends ];
+  };
+
+  services.udev.packages = [ pkgs.sane-backends ];
+
+  # Optional GUI scanner
+  environment.systemPackages = with pkgs; [
+    brscan4
+    simple-scan
+    xsane
+  ];
 }

@@ -21,7 +21,7 @@
           config.allowUnfree = true;
           # required by logseq and obsidian
           config.permittedInsecurePackages = [
-            "electron-27.3.11"
+            #"electron-27.3.11"
           ];
         };
         extraSpecialArgs = { 
