@@ -351,7 +351,6 @@ rec {
     config = { };
   };
 
-  
   #services.mozillavpn.enable = true;
 
 }
