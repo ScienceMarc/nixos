@@ -350,6 +350,6 @@ rec {
     config = { };
   };
 
-  #services.mozillavpn.enable = true;
+  services.easyeffects.enable = true;
 
 }
