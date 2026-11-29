@@ -14,7 +14,7 @@
   };
   outputs =
     inputs: with inputs; {
-      defaultPackage = home-manager.defaultPackage;
+      #defaultPackage = home-manager.defaultPackage;
       homeConfigurations = {
         marc = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
