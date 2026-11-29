@@ -87,7 +87,7 @@
   };
 
   # Enable man page caches
-  documentation.man.generateCaches = true;
+  documentation.man.cache.enable = true;
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -174,7 +174,7 @@
   # Printers
   services.avahi = {
     enable = true;
-    nssmdns = true; # Allows .local name resolution
+    nssmdns4 = true; # Allows .local name resolution
     openFirewall = true;
   };
 
