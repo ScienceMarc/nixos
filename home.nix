@@ -177,9 +177,8 @@ rec {
 
   programs.home-manager.enable = true;
 
-  home.activation.homeManagerSymlink = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ln $VERBOSE_ARG -sfnT "${home.homeDirectory}/.config/nixos" "${home.homeDirectory}/.config/home-manager"
-  '';
+  xdg.configFile."home-manager".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/nixos";
 
   xdg = {
     mime.enable = true;

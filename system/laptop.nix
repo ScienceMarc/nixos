@@ -29,9 +29,6 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   services.power-profiles-daemon.enable = true;
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  services.power-profiles-daemon.enable = true;
-
   services.fwupd.enable = true;
   networking.firewall.allowedTCPPorts = [
     3000
