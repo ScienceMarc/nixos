@@ -41,6 +41,51 @@
     brightnessctl # Brightness keys
     lxqt.lxqt-policykit # polkit
     playerctl # Deal with media keys
+
+    (writeShellApplication {
+      name = "frozen-screenshot";
+      runtimeInputs = [
+        coreutils
+        grim
+        hyprpicker
+        slurp
+        swappy
+        wl-clipboard
+      ];
+      text = ''
+        image=$(mktemp --suffix=.png)
+        freeze_pid=
+        cleanup() {
+          if [ -n "$freeze_pid" ]; then
+            kill "$freeze_pid" 2>/dev/null || true
+            wait "$freeze_pid" 2>/dev/null || true
+          fi
+          rm -f "$image"
+        }
+        trap cleanup EXIT
+
+        hyprpicker -r -z &
+        freeze_pid=$!
+        sleep 0.2
+        if ! kill -0 "$freeze_pid" 2>/dev/null; then
+          echo "Could not freeze the screen" >&2
+          exit 1
+        fi
+
+        geometry=$(slurp) || exit 0
+        grim -g "$geometry" "$image"
+
+        kill "$freeze_pid" 2>/dev/null || true
+        wait "$freeze_pid" 2>/dev/null || true
+        freeze_pid=
+
+        case "''${1:-}" in
+          copy) wl-copy --type image/png < "$image" ;;
+          edit) swappy -f "$image" ;;
+          *) echo "Expected copy or edit" >&2; exit 1 ;;
+        esac
+      '';
+    })
   ];
 
   xdg.configFile."anyrun/config.ron".text = ''

@@ -88,8 +88,8 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("code"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("vesktop"))
 
 -- Screenshots
-hl.bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | swappy -f -]]))
+hl.bind("Print", hl.dsp.exec_cmd("frozen-screenshot copy"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("frozen-screenshot edit"))
 hl.bind("ALT + Print", hl.dsp.exec_cmd("grim - | swappy -f -"))
 
 -- Focus and move windows with arrow keys
