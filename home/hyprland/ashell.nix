@@ -1,12 +1,15 @@
 {
   config,
   pkgs,
+  pkgs-unstable,
   lib,
   ...
 }:
 {
   programs.ashell = {
     enable = true;
+    # Stable ashell 0.8 cannot dispatch workspaces with Hyprland's Lua config.
+    package = pkgs-unstable.ashell;
     settings = {
       modules = {
         left = [ "Workspaces" ];
@@ -30,7 +33,7 @@
       };
 
       tray = {
-        right_click = "menu";
+        right_click = "Menu";
         blocklist = [ ];
       };
     };
