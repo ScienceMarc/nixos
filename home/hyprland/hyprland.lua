@@ -1,3 +1,10 @@
+-- Home Manager is shared between both machines, so detect the host at runtime.
+local hostname_file = io.open("/proc/sys/kernel/hostname", "r")
+local hostname = hostname_file and hostname_file:read("*l") or ""
+if hostname_file then
+    hostname_file:close()
+end
+
 -- Monitors
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1.175 })
 hl.monitor({ output = "HDMI-A-1", mode = "2560x1080@60", position = "0x0", scale = 1 })
@@ -11,6 +18,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("lxqt-policykit-agent")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    if hostname == "marc-desktop" then
+        hl.exec_cmd("solaar --window hide")
+    end
 end)
 
 hl.config({
@@ -28,7 +38,7 @@ hl.config({
         },
         sensitivity = 0,
         numlock_by_default = true,
-        accel_profile = "flat",
+        accel_profile = hostname == "marc-fw13" and "adaptive" or "flat",
     },
     xwayland = {
         force_zero_scaling = true,
