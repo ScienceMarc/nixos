@@ -99,7 +99,7 @@ rec {
       # other
       qbittorrent
       vlc
-      gnomecast
+      #gnomecast
       stellarium
       handbrake
       electrum
