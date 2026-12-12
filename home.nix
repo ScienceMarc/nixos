@@ -95,6 +95,7 @@ rec {
 
       # AI
       pkgs-unstable.opencode
+      pkgs-unstable.pi-coding-agent
 
       # other
       qbittorrent
