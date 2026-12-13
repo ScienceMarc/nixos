@@ -27,6 +27,13 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 90;
+    priority = 5;
+  };
+
   services.earlyoom = {
     enable = true;
     freeMemThreshold = 10;

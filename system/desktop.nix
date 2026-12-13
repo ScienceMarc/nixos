@@ -73,13 +73,6 @@
   #   size = 64*1024; # Size in MiB
   # } ];
 
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    memoryPercent = 90;
-    priority = 5;
-  };
-
   hardware.ckb-next = {
     enable = true;
     package = pkgs.ckb-next.overrideAttrs (old: {

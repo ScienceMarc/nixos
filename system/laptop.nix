@@ -49,6 +49,5 @@
   environment.systemPackages = with pkgs; [
     brscan4
     simple-scan
-    xsane
   ];
 }
