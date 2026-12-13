@@ -162,8 +162,7 @@
       "video"
       "render"
       "dialout"
-      "libvirt"
-      "docker"
+      "libvirtd"
     ];
     shell = pkgs.zsh;
   };
@@ -177,13 +176,9 @@
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
 
-  # Enable Docker
-  virtualisation.docker = {
+  virtualisation.docker.rootless = {
     enable = true;
-    rootless = {
-      enable = true;
-      setSocketVariable = true;
-    };
+    setSocketVariable = true;
   };
 
   security.polkit.enable = true;

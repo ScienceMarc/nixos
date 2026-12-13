@@ -14,7 +14,7 @@ hl.monitor({ output = "Unknown-1", disabled = true })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("ashell & swaync & hyprpaper & nm-applet & blueman-applet")
+    hl.exec_cmd("ashell & swaync & nm-applet & blueman-applet")
     hl.exec_cmd("lxqt-policykit-agent")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -33,6 +33,7 @@ hl.config({
     },
     input = {
         kb_layout = "us",
+        kb_variant = hostname == "marc-fw13" and "altgr-intl" or "",
         touchpad = {
             natural_scroll = true,
             disable_while_typing = false,
@@ -131,7 +132,7 @@ hl.bind("code:233", hl.dsp.exec_cmd("brightnessctl set 5%+"), { repeating = true
 hl.bind("code:232", hl.dsp.exec_cmd("brightnessctl set 5%-"), { repeating = true })
 hl.bind("code:123", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_SINK@ 5%+"), { repeating = true })
 hl.bind("code:122", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_SINK@ 5%-"), { repeating = true })
-hl.bind("code:121", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_SINK@ 0%"), { repeating = true })
+hl.bind("code:121", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SINK@ toggle"))
 
 -- Resize tiles
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.resize({ x = 15, y = 0, relative = true }), { repeating = true })

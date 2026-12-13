@@ -19,6 +19,12 @@
   ];
   networking.hostName = "marc-desktop";
 
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/" ];
+  };
+
   # Set your time zone.
   time.timeZone = "America/Chicago";
 

@@ -25,7 +25,6 @@
     rofi # Clipboard history picker
     #cinnamon.nemo #
 
-    hyprpaper # Wallpaper
     swappy
     slurp
     grim
@@ -116,6 +115,11 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
+    # The default stop/start sequence also stops UWSM's graphical session.
+    # Only plain Hyprland needs Home Manager to start the session target.
+    systemd.extraCommands = [
+      "(uwsm check is-active hyprland.desktop || systemctl --user start hyprland-session.target)"
+    ];
     configType = "lua";
     extraConfig = builtins.readFile ./hyprland.lua;
   };
