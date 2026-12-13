@@ -1,6 +1,5 @@
 {
-  config,
-  pkgs,
+  hasFingerprintReader,
   lib,
   ...
 }:
@@ -10,6 +9,13 @@
 
     settings = {
       source = "~/.cache/wal/colors-hyprland.conf";
+
+      auth = lib.mkIf hasFingerprintReader {
+        "pam:enabled" = true;
+        "fingerprint:enabled" = true;
+        "fingerprint:ready_message" = "Touch the sensor to unlock";
+        "fingerprint:present_message" = "Scanning fingerprint...";
+      };
 
       background = {
         path = "~/Pictures/wal.png";
@@ -65,7 +71,16 @@
           halign = "center";
           valign = "center";
         }
-      ];
+      ]
+      ++ lib.optional hasFingerprintReader {
+        text = "$FPRINTPROMPT";
+        color = "rgb(cdd6f4)";
+        font_size = 16;
+        font_family = "JetBrains Mono Nerd Font Mono";
+        position = "0, -190";
+        halign = "center";
+        valign = "center";
+      };
 
     };
   };

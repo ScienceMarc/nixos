@@ -84,6 +84,24 @@
   services.power-profiles-daemon.enable = true;
 
   services.fwupd.enable = true;
+
+  # The Framework module enables fprintd. Opt in per service; Plasma already
+  # provides its own kde-fingerprint service for screen unlock.
+  services.fprintd.enablePam = false;
+  security.pam.services =
+    let
+      fingerprintFirst = {
+        fprintAuth = true;
+        rules.auth.fprintd.settings.timeout = 5;
+      };
+    in
+    {
+      # Hyprlock handles the reader directly, in parallel with PAM passwords.
+      hyprlock.fprintAuth = false;
+      sudo = fingerprintFirst;
+      polkit-1 = fingerprintFirst;
+    };
+
   networking.firewall.allowedTCPPorts = [
     3000
     8010

@@ -15,13 +15,14 @@
   outputs =
     inputs: with inputs; {
       #defaultPackage = home-manager.defaultPackage;
-      homeConfigurations = {
+      homeConfigurations = rec {
         marc = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             system = "x86_64-linux";
             config.allowUnfree = true;
           };
           extraSpecialArgs = {
+            hasFingerprintReader = false;
             pkgs-unstable = import nixpkgs-unstable {
               system = "x86_64-linux";
               config.allowUnfree = true;
@@ -33,6 +34,9 @@
             };
           };
           modules = [ ./home.nix ];
+        };
+        "marc@marc-fw13" = marc.extendModules {
+          specialArgs.hasFingerprintReader = true;
         };
       };
       nixosConfigurations = {
