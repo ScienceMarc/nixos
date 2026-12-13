@@ -198,10 +198,28 @@
   #   acceleration = "rocm";
   # };
 
-  # nix.gc = {
-  #   automatic = true;
-  #   dates = "monthly";
-  # };
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    persistent = true;
+  };
+
+  # Keep five generations per profile before collecting unreferenced store paths.
+  systemd.services.nix-gc.preStart =
+    let
+      nixEnv = "${config.nix.package.out}/bin/nix-env";
+      runuser = "${pkgs.util-linux.bin}/bin/runuser";
+      profiles = "${config.users.users.marc.home}/.local/state/nix/profiles";
+    in
+    ''
+      ${nixEnv} -p /nix/var/nix/profiles/system --delete-generations +5
+
+      for profile in "${profiles}/home-manager" "${profiles}/profile"; do
+        if [ -L "$profile" ]; then
+          ${runuser} -u marc -- ${nixEnv} -p "$profile" --delete-generations +5
+        fi
+      done
+    '';
 
   programs.steam = {
     enable = true;
