@@ -18,6 +18,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("lxqt-policykit-agent")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("foot btop", { workspace = "special silent" })
     if hostname == "marc-desktop" then
         hl.exec_cmd("solaar --window hide")
     end
