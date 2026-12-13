@@ -25,6 +25,53 @@
     HibernateOnACPower = false;
   };
 
+  # Protect the session even if no desktop notification service is running.
+  services.upower = {
+    enable = true;
+    usePercentageForPolicy = true;
+    percentageLow = 20;
+    percentageCritical = 10;
+    percentageAction = 5;
+    criticalPowerAction = "Hibernate";
+  };
+
+  systemd.user.services.battery-warning = {
+    description = "Periodic low battery reminders";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "30s";
+    };
+    script =
+      let
+        inherit (config.services.upower) percentageLow percentageCritical percentageAction;
+      in
+      ''
+        battery=/sys/class/power_supply/BAT1
+        next_warning=0
+        notification_id=0
+        while true; do
+          read -r charge < "$battery/capacity"
+          read -r status < "$battery/status"
+          if [[ $status != Discharging ]] || (( charge > ${toString percentageLow} )); then
+            next_warning=0
+          elif (( charge <= ${toString percentageCritical} || SECONDS >= next_warning )); then
+            urgency=normal
+            if (( charge <= ${toString percentageCritical} )); then
+              urgency=critical
+            fi
+            notification_id=$(${pkgs.libnotify}/bin/notify-send \
+              --print-id --replace-id="$notification_id" --urgency="$urgency" \
+              --app-name=Battery --icon=battery-caution-symbolic \
+              "Low battery: $charge%" "Plug in now. The laptop will hibernate at ${toString percentageAction}%.")
+            next_warning=$((SECONDS + 300))
+          fi
+          sleep 60
+        done
+      '';
+  };
+
   # services.thermald.enable = true;
   # powerManagement.enable = true;
 
