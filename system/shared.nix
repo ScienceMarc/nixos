@@ -27,6 +27,16 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  services.earlyoom = {
+    enable = true;
+    freeMemThreshold = 10;
+    freeMemKillThreshold = 5;
+    freeSwapThreshold = 100;
+    freeSwapKillThreshold = 100;
+    enableNotifications = true;
+  };
+  systemd.oomd.enable = false;
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
