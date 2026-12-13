@@ -18,6 +18,13 @@
     }
   ];
 
+  # Keep short breaks fast, then hibernate to the encrypted root's swap file.
+  services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+  systemd.sleep.settings.Sleep = {
+    HibernateDelaySec = "6h";
+    HibernateOnACPower = false;
+  };
+
   # services.thermald.enable = true;
   # powerManagement.enable = true;
 
