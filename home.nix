@@ -79,6 +79,7 @@ rec {
       audacity
       obs-studio
       simple-scan
+      kicad
 
       # visual editing
       krita
