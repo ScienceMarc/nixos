@@ -200,6 +200,9 @@ rec {
           thunderbird = "thunderbird.desktop";
         in
         {
+          # Folders
+          "inode/directory" = "org.gnome.Nautilus.desktop";
+
           # Text
           "text/plain" = kate;
           "text/markdown" = kate;
